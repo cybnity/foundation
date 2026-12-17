@@ -33,29 +33,36 @@ public class FactRecord implements IHistoricalFact, IUniqueness, Cloneable {
      */
     private static final long serialVersionUID = new VersionConcreteStrategy()
             .composeCanonicalVersionHash(FactRecord.class).hashCode();
+    /**
+     * subject of recording
+     */
     private Serializable body;
+
+    /**
+     * Origin fact occurred date
+     */
     private OffsetDateTime factOccurredAt;
+
+    /**
+     * This fact record date
+     */
     private OffsetDateTime recordedAt;
+
+    /**
+     * Version of the type of fact
+     */
     private TypeVersion factTypeVersion;
+
     /**
      * Unique identifier of this record (equals to the original identifier hash code
      * value of the recorded event).
      */
     private Integer factId;
+
+    /**
+     * Origin fact body hash code
+     */
     private Integer bodyHash;
-
-    @Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        FactRecord that = (FactRecord) o;
-        return Objects.equals(factOccurredAt, that.factOccurredAt) && Objects.equals(recordedAt, that.recordedAt) && Objects.equals(factTypeVersion, that.factTypeVersion) && Objects.equals(factId, that.factId);
-    }
-
-    @Override
-    public int hashCode() {
-        return Objects.hash(factOccurredAt, recordedAt, factTypeVersion, factId);
-    }
 
     /**
      * Utility constructor of unidentifiable event which can be used by child class (e.g implementing mapping capability).
@@ -79,7 +86,7 @@ public class FactRecord implements IHistoricalFact, IUniqueness, Cloneable {
      * Default constructor of a fact record based on a domain event with potential custom targeted type version of ths record.
      *
      * @param originFact      Mandatory fact that is subject of recording.
-     * @param targetedVersion Optional version of the type of fact (e.g different than default type version based on origin fact class).
+     * @param targetedVersion Optional version of the type of fact (e.g; different than default type version based on origin fact class).
      * @throws IllegalArgumentException When mandatory parameter is missing.
      * @throws ImmutabilityException    When problem of read regarding immutable
      *                                  contents sourced from the event.
@@ -100,6 +107,19 @@ public class FactRecord implements IHistoricalFact, IUniqueness, Cloneable {
             }
         }
         this.recordedAt = OffsetDateTime.now();
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        FactRecord that = (FactRecord) o;
+        return Objects.equals(factOccurredAt, that.factOccurredAt) && Objects.equals(recordedAt, that.recordedAt) && Objects.equals(factTypeVersion, that.factTypeVersion) && Objects.equals(factId, that.factId);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(factOccurredAt, recordedAt, factTypeVersion, factId);
     }
 
     @Override

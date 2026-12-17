@@ -1,6 +1,7 @@
 package org.cybnity.infrastructure.technical.message_bus.adapter.impl.redis;
 
 import io.lettuce.core.RedisClient;
+import io.lettuce.core.RedisURI;
 import io.lettuce.core.api.StatefulRedisConnection;
 import io.lettuce.core.api.sync.RedisStringCommands;
 import io.vertx.redis.client.RedisOptions;
@@ -19,8 +20,9 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class ContextualizedRedisOptionFactoryDeployedSystemIntegrationUseCaseTest extends ContextualizedRedisActiveTestContainer {
 
     private void executeLettuceClientTest(RedisOptions opts) throws Exception {
-        // Test Lettuce client (see https://lettuce.io/core/release/reference/index.html
-        // for detail)
+        RedisURI uri = RedisURI.Builder
+                .redis("localhost", 6379)
+                .build();
         RedisClient client = RedisClient.create(opts.getEndpoint());
         StatefulRedisConnection<String, String> connection = client.connect();
         RedisStringCommands<String, String> sync = connection.sync();
