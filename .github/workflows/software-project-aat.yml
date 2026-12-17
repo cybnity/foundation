@@ -6,6 +6,7 @@ on:
     branches:
       - 'staging*'
     paths:
+      - '**'
       - '.github/workflows/software-project-aat.yml'
       - '.github/workflows/check-project-technical-quality.yml'
       - '.github/workflows/check-project-integration-quality.yml'
