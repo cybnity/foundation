@@ -8,6 +8,7 @@ on:
       - 'feature*'
       - 'hotfix*'
       - 'fix*'
+      - 'staging'
     # execute only when changes detected on files or java sub-projects contents
     # becarefull, path filters are not evaluated on tags
     paths:
