@@ -44,7 +44,7 @@
 	</scm>
 
 	<properties>
-		<!-- CYBNITY project default revision -->
+		<!-- CYBNITY project default alpha revision -->
 		<revision>SNAPSHOT</revision>
 	</properties>
 
