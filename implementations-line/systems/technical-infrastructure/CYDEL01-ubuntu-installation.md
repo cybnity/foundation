@@ -21,10 +21,13 @@ Basic BIOS and OS layer's elements are presented with detail of all technical op
 ## Linux Kernel
 Based on default version defined by the Ubuntu LTS server version installed.
 
+<<<<<<< Updated upstream
 ## AppArmor
 Installed by default by Ubuntu Linux server LTS version. See [AppArmor configuration doc](https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890#security-improvements) for help.
 
 
+=======
+>>>>>>> Stashed changes
 ## Ubuntu Linux Server
 - Installation of Ubuntu LTS server version (e.g from bootable USB stick)
   - define boot and OS dedicated partitions for OS directories and mounting points
@@ -43,6 +46,13 @@ After installation, storage layout and filesystem layout shall be shown (via `ls
 | nvme0n1p3 | LVM2_member| part | 0 | |
 | - ubuntu--vg-ubuntu--lv | ext4 | lvm | / |
 
+<<<<<<< Updated upstream
+=======
+## AppArmor
+Installed by default by Ubuntu Linux server LTS version. See [AppArmor configuration doc](https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890#security-improvements) for help.
+
+### Swapping
+>>>>>>> Stashed changes
 - Swap (all nodes) disabling (change consistent after a reboot with fstb file modification) to enhance Kubernetes performance via command:
 
 ```
@@ -91,6 +101,69 @@ After installation, storage layout and filesystem layout shall be shown (via `ls
   sudo apt-get update && sudo apt-get upgrade -y
   sudo apt update && sudo apt -y full-upgrade
 
+<<<<<<< Updated upstream
+=======
+## Time configuration
+### NTP
+Network Time Protocol (NTP) package shall be installed. This prevents errors with certificate validation that can occur when the time is not synchronized between the client and server.
+- If ntpd is need, install and start it via command:
+```
+  sudo apt install ntp
+
+  # Enable ntp service if not already enabled during apt installation
+  sudo systemctl enable ntp
+
+  # Start ntp service if not already started during apt installation
+  sudo systemctl start ntp
+```
+- Update automatic restart of NTP service (managed by daemon) via file in `/etc/systemd/system/ntp.service` including:
+```
+  [Service]
+  Restart=on-failure
+  RestartSec=5s
+```
+- Reload systemd for the changes to take effect via command:
+```
+  sudo systemctl daemon-reload
+```
+### Timezone
+Change permanently the OS's timezone used as reference according to the server location, via commands:
+```
+  sudo ln -sf /usr/share/zoneinfo/Europe/Paris /etc/localtime
+  sudo dpkg-reconfigure -f noninteractive tzdata
+```
+
+### Hardware clock timezone sync
+Timedate is by default installed on Ubuntu in place of previous ntpd tool, check that autosync of timezone from Internet is active via command:
+```
+  # Check autosync time
+  timedatectl
+
+  # Check RTC in local TZ because, 'RTC in local TZ:' no means the hardware clock is interpreted as UTC
+  # So in case of poweron scheduling via BIOS configuration, considere the UTC to Local time zone difference (e.g hours gap) when defining a BIOS scheduling action
+```
+
+### Command LIne color
+- Activate the command line contents by default with environment variable defined in __/etc/environment__:
+```
+  CLICOLOR=1
+  # External IPv4/IPv6 address usable by any cluster agent allowing Kubernetes node to be accessible outside of the cluster
+  CATTLE_ADDRESS=192.168.30.20
+```
+- Reload environment file to activate changed file, via command:
+```
+  set -a; . /etc/environment; set +a;
+```
+
+### Account password definition
+Set account password via commands:
+```
+  # set the current account password
+  passwd
+
+  # set the root password
+  sudo passwd root
+>>>>>>> Stashed changes
 ```
 
 ## Networking
