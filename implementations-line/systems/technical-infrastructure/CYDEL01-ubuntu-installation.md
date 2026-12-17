@@ -9,7 +9,7 @@ Basic BIOS and OS layer's elements are presented with detail of all technical op
 - System configuration
   - USB configuration:
     - Enable USB 3.0 (xHCI) on super speed ports: disable (avoid potential conflict with Wake-On-Lan ability via PCI NIC card)
-- Power management planification defining auto-start of server according to project work time periods
+- Power management planning defining auto-start of server according to project work time periods
   - Auto On Time: selected days and time when server shall be automatically started
   - AC recovery: last power state
   - Deep sleep control: disable
@@ -119,7 +119,7 @@ Timedate is by default installed on Ubuntu in place of previous ntpd tool, check
 ```
 
 ### Account password definition
-Set account passwords via commands:
+Set accounts password via commands:
 ```
   # set the current account password
   passwd
@@ -182,7 +182,7 @@ When NIC not detected, usable or not configured during the origin Linux installa
 ```
 - Reboot system
 - Check visibility of detected network cards via command `ip a`
-- Install ifconfig via command `sudo apt install net-tools` allowing usage of `ifconfig` command
+- Install __ifconfig__ via command `sudo apt install net-tools` allowing usage of `ifconfig` command
 
 ### Default DNS Resolver configuration
 Like Linux is by default reading the `resolv.conf` file, add DNS servers definition as global setting:
