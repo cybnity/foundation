@@ -122,7 +122,7 @@ From a client machine (e.g; other openrig node):
           ServerAliveInterval 60
    ```
    - Include the `Host *` block at the end for settting every host shares
-   - Make a copy of the file into the default SSH loaded configuration as `/etc/ssh/ssh_config.d/20-ai1-ssh-server.conf`
+   - Make a copy of the file into the default SSH loaded configuration as `/etc/ssh/ssh_config.d/20-openrig-ssh.conf`
    - Lock the configuration file via `chmod 600 ~/.ssh/config`
    - Check what ssh will actually use via command: `ssh -G <host label> | grep -E '^(hostname|user|port|identitiesonly|serveraliveinterval|addkeystoagent) '`
 
